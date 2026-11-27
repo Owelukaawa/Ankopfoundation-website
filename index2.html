@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankop Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2E86C1;
+            --secondary: #27AE60;
+            --accent: #F39C12;
+            --light: #F8F9F9;
+            --dark: #1B2631;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), /*var(--secondary)*/ var(--dark));
+            color: white; 
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+           /* background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1518998053901-5348d3961a04?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1974&q=80') no-repeat center center/cover;*/
+
+             background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+             url('with-grandma.jpg') no-repeat center center/cover;
+
+            height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #E67E22;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* About Section */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Programs Section */
+        .programs {
+            background-color: #f8f9fa;
+        }
+        
+        .program-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .program-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .program-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .program-card:hover .program-image img {
+            transform: scale(1.1);
+        }
+        
+        .program-content {
+            padding: 1.5rem;
+        }
+        
+        .program-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .program-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        /* Donation Section */
+        .donation {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .donation h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .donation p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.2rem;
+        }
+        
+        .donation-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .donation-option {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            width: 200px;
+            /* backdrop-filter: blur(10px); */
+        
+    background: rgba(255, 255, 255, 0.7); /* fallback */
+    /* Safari fallback */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+        
+        
+        .donation-option h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .donate-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .donate-btn:hover {
+            background: #E67E22;
+        }
+        
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-detail i {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;            
+        }
+        
+        .social-links a {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+        }
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0,0,0,0);
+        border: 0;
+    }
+    </style>
+
+     <!--new paypal button--> 
+       <!--  <script 
+            src="https://www.paypal.com/sdk/js?client-id=BAAlj1El2DYZzLSU2GFdO1uFWDlc8LqqAOtDVTlscMMYSRvLgV8PhwelGeTL-0uYJZ45Gk-ItnAkNjwXcQ&components=hosted-buttons&disable-funding=venmo&currency=USD">
+        </script>
+        -->
+
+    </head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <span>ANKOP FOUNDATION</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#donate">Donate</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Transforming Lives in Uganda</h1>
+            <p>Providing clean water, education, and food security to local villages</p>
+            <a href="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" class="btn">Make a Difference Today</a>
+        </div>        
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Ankop Foundation</h2>
+                <p>We are dedicated to creating sustainable change in rural Ugandan communities through targeted interventions in essential life areas.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Ankop Foundation was established with a vision to empower Ugandan villages by addressing their most pressing needs. We believe that every person deserves access to clean water, quality education, and adequate nutrition.</p>
+                    <p>Our approach is community-led, working closely with village elders and local leaders to identify needs and implement sustainable solutions that create lasting impact.</p>
+                    <p>Since our inception, we have helped over many villages across Uganda, providing clean water sources to more than 10,000 people, educational support to 2,500 children, and food security programs that benefit over 15,000 community members annually.</p>
+                    <a href="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" class="btn">Get Involved</a>
+                </div>
+                <div class="about-image">
+                    <img src="ankop-feeding-children.jpg" alt="Feeding children in Uganda">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="section programs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Programs</h2>
+                <p>We focus on three key areas that directly impact the quality of life in Ugandan villages</p>
+            </div>
+            <div class="program-cards">
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="ankop-with2kids.jpg" alt="Clean Water">
+                    </div>
+                    <div class="program-content">
+                        <h3>Clean Water Initiative</h3>
+                        <p>We build wells and water purification systems to provide communities with access to safe, clean drinking water, reducing waterborne diseases.</p>
+                        <a href="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" class="btn">Support This Program</a>
+                    </div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="with-children.jpg" alt="Education Program">
+                    </div>
+                    <div class="program-content">
+                        <h3>Education Support</h3>
+                        <p>We provide school supplies, scholarships, and infrastructure improvements to ensure children have access to quality education.</p>
+                        <a href="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" class="btn">Support This Program</a>
+                    </div>
+                </div>
+                
+               <div class="program-card">
+                    <div class="program-image">
+                        <img src="lonelyboy.jpeg" alt="Education Program">
+                    </div>
+                    <div class="program-content">
+                        <h3>Clothing Support</h3>
+                        <p>We provide clothing and hygiene items to those in need, ensuring they have the essentials for a decent quality of life.
+                            whatever you give, it will help a needy child or adult in Uganda.
+                        </p>
+                        <a href="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" class="btn">Support This Program</a>
+                    </div>
+                </div>
+
+                 <div class="program-card">
+                    <div class="program-image">
+                        <img src="Ankop&needy.jpeg" alt="Education Program">
+                    </div>
+                    <div class="program-content">
+                        <h3>Farming Support</h3>
+                        <p>We help farmers with modern techniques to improve their agricultural practices and increase their crop yields.</p>
+                        <a href="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" class="btn">Support This Program</a>
+                    </div>
+                </div>
+
+                 <div class="program-card">
+                    <div class="program-image">
+                        <img src="RestingArea.jpeg" alt="Education Program">
+                    </div>
+                    <div class="program-content">
+                        <h3>Shelter Support</h3>
+                        <p>We provide materials and resources to help communities build safe and secure shelters.</p>
+                        <a href="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" class="btn">Support This Program</a>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">
+                        <video src="boy-eating.mp4" autoplay loop muted></video>
+                    </div>
+                    <div class="program-content">
+                        <h3>Food Security</h3>
+                        <p>We implement sustainable agriculture programs and provide resources to help communities grow their own food and achieve nutritional independence.</p>
+                        <a href="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" class="btn">Support This Program</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donate" class="section donation">
+        <div class="container">
+            <h2>Make a Difference Today</h2>
+            <p>Your donation can transform lives in Ugandan villages. Every contribution, no matter how small, helps us provide essential services to those in need.</p>
+            
+            <div class="donation-options">
+                <div class="donation-option">
+                    <h3>Provide Clean Water</h3>
+                    <p>Your help gives one person access to clean water for life</p>
+                    <form action="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4"  method="post" target="_top">
+                        <input type="hidden" name="hosted_button_id" value="WQ9KQ8MQSYMA2">
+                        <button type="submit" class="donate-btn">Donate Now</button>
+                    </form>
+                </div>
+                
+                <div class="donation-option">
+                    <h3>Support Education</h3>
+                    <p>Your help sends a child to school for one year</p>
+                    <form action="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" method="post" target="_top">
+                        <input type="hidden" name="hosted_button_id" value="WQ9KQ8MQSYMA2">
+                        <button type="submit" class="donate-btn">Donate Now</button>
+                    </form>
+                </div>
+                
+                <div class="donation-option">
+                    <h3>Provide Food</h3>
+                    <p>The little you give feeds a family for one month</p>
+                    <form action="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" method="post" target="_top">
+                        <input type="hidden" name="hosted_button_id" value="WQ9KQ8MQSYMA2">
+                        <button type="submit" class="donate-btn">Donate Now</button>
+                    </form>
+                </div>
+            </div>
+            
+            <p>You can also make a custom donation amount through PayPal</p>
+            <form action="https://www.paypal.com/ncp/payment/AFLZGBLMXHHP4" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="WQ9KQ8MQSYMA2">
+                <button type="submit" class="btn">Make a General Donation</button>
+
+        <!--paypal button -->
+                <!--     <div id="paypal-container-54AZG96TQ55GE"></div>
+                    <script>
+                    paypal.HostedButtons({
+                        hostedButtonId: "54AZG96TQ55GE",
+                    }).render("#paypal-container-54AZG96TQ55GE")
+                    </script>
+                -->
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <p>We'd love to hear from you. Reach out to us for partnerships, volunteer opportunities, or any questions.</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <a href="mailto:ankopfoundation@gmail.com">ankopfoundation@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <a href="tel:+256791298442">+256 791 298 442</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Kampala, Uganda</p>
+                        </div>
+                    </div>
+                </div>
+      <!--              
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+      -->
+    </section>
+  
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                    <div class="footer-column">
+                      <h3>Ankop Foundation</h3>
+                       <p>Transforming lives in Ugandan villages through sustainable programs in water,
+                         education, and food security.
+                       </p>
+                    </div>
+                
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                       <ul>
+                          <li><a href="#home">Home</a></li>
+                          <li><a href="https://www.fb.com/l/6lp1kJRRR" rel="noopener" title="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="sr-only">Facebook</span></a></li>
+
+                          <li><a href="https://x.com/Ankopfoundation?t=GiPZATpvPNEHUMO4l8g4Jg&s=09" rel="noopener" title="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i><span class="sr-only">Twitter</span></a></li>
+
+                          <li><a href="https://www.instagram.com/ankopfoundation?igsh=YzljYTk1ODg3Zg==" rel="noopener" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i><span class="sr-only">Instagram</span></a></li>
+
+                          <li><a href="https://youtube.com/@ankopfoundation?si=XbuHZODziE9llvje" rel="noopener" title="Youtube"><i class="fab fa-youtube" aria-hidden="true"></i><span class="sr-only">Youtube</span></a></li>
+                       </ul>
+                    </div>
+
+                <div class="footer-column">
+                       <h3>Connect With Us</h3>
+                        <div class="social-links">                
+                            <a href="https://www.fb.com/l/6lp1kJRRR" title="Facebook">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                <span class="sr-only">Facebook</span>
+                            </a>
+                            <a href="https://x.com/Ankopfoundation?t=GiPZATpvPNEHUMO4l8g4Jg&s=09" title="Twitter">
+                                <i class="fab fa-twitter" aria-hidden="true"></i>
+                                <span class="sr-only">X</span>
+                            </a>
+                            <a href="https://www.instagram.com/ankopfoundation?igsh=YzljYTk1ODg3Zg==" title="Instagram">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                                <span class="sr-only">Instagram</span>
+                            </a>
+                            <a href="https://youtube.com/@ankopfoundation?si=XbuHZODziE9llvje" title="Youtube">
+                                <i class="fab fa-youtube" aria-hidden="true"></i>
+                                <span class="sr-only">Youtube</span>
+                            </a>
+                        </div>
+
+                            <!--  <a href="https://wa.me/+256791298442" class="whatsapp-float" 
+                                      target="_blank"    rel="noopener" 
+                                     title="Chat with us on WhatsApp">
+                                     <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                     <span class="sr-only">Chat with us on WhatsApp</span>
+                                  </a>
+                            -->
+                
+
+                        <div class="copyright">
+                            <p>&copy;  Ankop Foundation. Designed by
+                                <span class="com">
+                                    <a href="https://plpdigitalworld.com" target="_blank" rel="noopener"><b>
+                                    PLP Digital World </b>
+                                    </a>
+                                </span>.
+                            </p>
+                        </div>
+                    </div>
+
+            </div> <!-- closes .footer-content -->
+        </div> <!-- closes .container -->
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/+256791298442" class="whatsapp-float" target="_blank"  
+           rel="noopener" title="Chat with us on WhatsApp">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+          <span class="sr-only">Chat with us on WhatsApp</span>
+    </a>
+    <!-- contact form script 
+          <script>
+                // Simple form submission handling
+                document.getElementById('contactForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your donation! Your support makes a difference.');
+                    this.reset();
+                });
+         </script>
+     -->
+</body>
+</html>
